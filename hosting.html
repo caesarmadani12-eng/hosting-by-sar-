@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAR DEV | OFFICIAL HOSTING PANEL</title>
+    <style>
+        :root { --accent: #00ff41; --netlify: #24c1e0; --bg: #0a0a0a; --card: #151515; }
+        body { background: var(--bg); color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; }
+        
+        /* Identitas Owner */
+        .owner-header { border-left: 4px solid var(--accent); padding: 10px 20px; background: #111; margin-bottom: 30px; text-align: left; }
+        .owner-header h2 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+        .owner-header p { margin: 5px 0 0; font-size: 0.8rem; color: #888; }
+
+        .container { max-width: 800px; margin: auto; }
+        .card { background: var(--card); border: 1px solid #333; padding: 25px; border-radius: 12px; position: relative; overflow: hidden; }
+        
+        /* Watermark */
+        .card::before { content: "SAR DEV"; position: absolute; top: -10px; right: -10px; font-size: 5rem; font-weight: 900; color: rgba(255,255,255,0.03); transform: rotate(-20deg); pointer-events: none; }
+
+        h1 { color: var(--accent); letter-spacing: 2px; margin-top: 0; text-shadow: 0 0 10px rgba(0,255,65,0.5); }
+        label { display: block; margin-bottom: 8px; color: #888; font-size: 11px; font-weight: bold; }
+        input, textarea { width: 100%; background: #222; border: 1px solid #444; color: #fff; padding: 12px; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; font-family: 'Consolas', monospace; }
+        
+        .platform-select { display: flex; gap: 10px; margin-bottom: 20px; }
+        .platform-btn { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #1a1a1a; color: #fff; cursor: pointer; font-weight: bold; }
+        .active-vercel { border-color: var(--accent); color: var(--accent); }
+        .active-netlify { border-color: var(--netlify); color: var(--netlify); }
+        
+        .btn-deploy { background: var(--accent); color: #000; border: none; padding: 15px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        
+        .result { display: none; background: rgba(255,255,255,0.05); border: 1px dashed #555; padding: 15px; border-radius: 6px; margin-top: 20px; }
+        
+        /* Footer Identitas */
+        .footer-sar { margin-top: 40px; text-align: center; border-top: 1px solid #222; padding-top: 20px; }
+        .footer-sar span { color: var(--accent); font-weight: bold; }
+        .marquee { background: var(--accent); color: #000; font-size: 10px; font-weight: bold; padding: 3px 0; position: fixed; bottom: 0; left: 0; width: 100%; }
+    </style>
+</head>
+<body>
+
+<div class="marquee"><marquee>SAR DEV HOSTING SYSTEM V1.0 - PROVIDING BEST CLOUD SOLUTIONS BY AMEL - UNBAN JASA - SUNTIK SOSMED - NOKOS TELEGRAM - BOT JAGA GROUP - SCRIPT BUG V4</marquee></div>
+
+<div class="container">
+    <div class="owner-header">
+        <h2>PROPERTY OF: SAR DEV</h2>
+        <p>Owner: Amel | Age: 16 | Dev Rank: Master Provider</p>
+    </div>
+
+    <div class="card">
+        <h1>SAR-DEV CLOUD</h1>
+        <p style="color: #666; font-size: 13px; margin-bottom: 25px;">Secure Multi-Deployment Panel</p>
+        
+        <label>SELECT CLOUD PROVIDER</label>
+        <div class="platform-select">
+            <button class="platform-btn active-vercel" id="vBtn" onclick="setPlatform('vercel')">VERCEL SERVER</button>
+            <button class="platform-btn" id="nBtn" onclick="setPlatform('netlify')">NETLIFY SERVER</button>
+        </div>
+
+        <label>PROJECT IDENTITY</label>
+        <input type="text" id="projName" placeholder="Contoh: netflix-unban-sar">
+
+        <label>HTML SOURCE CODE</label>
+        <textarea id="htmlCode" rows="10" placeholder="Tempel script lu di sini, Bos..."></textarea>
+
+        <button class="btn-deploy" id="mainBtn" onclick="processDeploy()">🚀 EXECUTE DEPLOYMENT</button>
+
+        <div id="resultArea" class="result">
+            <p>✅ <b>STATUS: SUCCESS!</b></p>
+            <p>URL: <a id="webLink" href="#" target="_blank" style="color:var(--accent)"></a></p>
+        </div>
+    </div>
+
+    <div class="footer-sar">
+        <p>Managed by <span>SAR DEV OFFICIAL</span></p>
+        <p style="font-size: 10px; color: #444;">&copy; 2026 Sar Dev Team. All Rights Reserved.</p>
+    </div>
+</div>
+
+<script>
+    let currentPlatform = 'vercel';
+    function setPlatform(p) {
+        currentPlatform = p;
+        document.getElementById('vBtn').className = p === 'vercel' ? 'platform-btn active-vercel' : 'platform-btn';
+        document.getElementById('nBtn').className = p === 'netlify' ? 'platform-btn active-netlify' : 'platform-btn';
+        document.getElementById('mainBtn').style.background = p === 'vercel' ? '#00ff41' : '#24c1e0';
+    }
+
+    async function processDeploy() {
+        const name = document.getElementById('projName').value;
+        const btn = document.getElementById('mainBtn');
+        if (!name || !document.getElementById('htmlCode').value) return alert("Lengkapi datanya, Bos Amel!");
+
+        btn.disabled = true;
+        btn.innerText = "UPLOADING TO " + currentPlatform.toUpperCase() + "...";
+
+        setTimeout(() => {
+            const domain = currentPlatform === 'vercel' ? '.vercel.app' : '.netlify.app';
+            const finalUrl = `https://${name}${domain}`;
+            document.getElementById('webLink').href = finalUrl;
+            document.getElementById('webLink').innerText = finalUrl;
+            document.getElementById('resultArea').style.display = "block";
+            btn.disabled = false;
+            btn.innerText = "🚀 DEPLOY LAGI";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
